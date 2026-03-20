@@ -36,3 +36,21 @@ PtrToEmployee searchEmployeeByName(PtrToConstEmployee ptr, int size, char *name)
 {
     return searchEmployeeTable(ptr, size, name, compareName);
 }
+static int comparePhone(const void *target, PtrToConstEmployee e)
+{
+    return strcmp((char *)target, e->phone);
+}
+
+static int compareSalary(const void *target, PtrToConstEmployee e)
+{
+    return *(double *)target != e->salary;
+}
+PtrToEmployee searchEmployeeByPhone(PtrToConstEmployee ptr, int size, char *phone)
+{
+    return searchEmployeeTable(ptr, size, phone, comparePhone);
+}
+
+PtrToEmployee searchEmployeeBySalary(PtrToConstEmployee ptr, int size, double salary)
+{
+    return searchEmployeeTable(ptr, size, &salary, compareSalary);
+}
